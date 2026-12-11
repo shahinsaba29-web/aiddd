@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مساعد الحل - SPSS (جايد لاين)</title>
+<meta name="claude:search" content="Arabic on-screen checklist for solving SPSS exam tasks: choosing the right test, menu paths, steps with tick boxes, and worked results for CDF, t-tests, confidence interval and one-way ANOVA. Tabs across the top, light cards, dark menu-path strips.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2433;--mut:#5b6577;--line:#e2e6ee;--acc:#1f5fd6;--ok:#12805c;--bad:#c2410c;--hl:#fff7d6}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 12px}
+header h1{margin:0 0 6px;font-size:18px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:999px;font:inherit;font-size:15px;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:860px;margin:14px auto;padding:0 12px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+h2{margin:4px 0 8px;font-size:21px}h3{margin:0 0 6px;font-size:17px;color:var(--acc)}
+.step{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border:0}.step input{margin-top:9px;width:20px;height:20px;flex:none}
+.step input:checked+span{color:#9aa3b2;text-decoration:line-through}
+code,.k{background:#eef2fb;border-radius:5px;padding:0 6px;font-family:Consolas,monospace;direction:ltr;unicode-bidi:embed;white-space:nowrap}
+.menu{direction:ltr;unicode-bidi:embed;background:#0f172a;color:#e6edf7;border-radius:8px;padding:8px 12px;font-family:Consolas,monospace;font-size:15px;margin:6px 0}
+.hl{background:var(--hl);border:1px solid #f0dd8a;border-radius:10px;padding:10px 12px;margin:8px 0}
+.rej{color:var(--bad);font-weight:700}.fail{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:right}th{background:#f1f4fa}
+.ans{border-right:4px solid var(--ok);background:#f0faf5;padding:8px 12px;border-radius:6px;margin:6px 0}
+small{color:var(--mut)}
+</style></head><body>
+<header><h1>🧭 مساعد الحل – SPSS (خليه مفتوح جنبك)</h1>
+<nav id="nav"></nav></header>
+<main>
+
+<section id="s0" class="on">
+<div class="card"><h2>1) أي اختبار أستخدم؟ (ابدأ من هون)</h2>
+<table>
+<tr><th>إذا السؤال بحكي…</th><th>الاختبار</th><th>الزر</th></tr>
+<tr><td>نسبة/احتمال أقل من رقم معيّن (P(x &lt; ...))</td><td>CDF</td><td>تبويب «CDF»</td></tr>
+<tr><td>المتوسط يختلف / أكبر / أقل من <b>رقم ثابت</b> (مثل 45)</td><td>One-Sample T</td><td>تبويب «1-Sample»</td></tr>
+<tr><td>فرق بين <b>مجموعتين مستقلتين</b> (ذكور/إناث)</td><td>Independent T</td><td>تبويب «Independent»</td></tr>
+<tr><td><b>نفس الأشخاص</b> قبل وبعد (وزن قبل/بعد الدايت)</td><td>Paired T</td><td>تبويب «Paired»</td></tr>
+<tr><td>فترة ثقة (Confidence Interval) للمتوسط</td><td>Explore</td><td>تبويب «CI»</td></tr>
+<tr><td><b>3 مجموعات أو أكثر</b> (الكلية فيها 6)</td><td>One-Way ANOVA</td><td>تبويب «ANOVA»</td></tr>
+</table></div>
+<div class="card"><h3>القاعدة الذهبية لكل الاختبارات</h3>
+<div class="hl"><span class="rej">p-value ≤ α ← ارفض H0</span> (في دليل كافي يدعم الادعاء)<br>
+<span class="fail">p-value &gt; α ← ما نرفض H0</span> (ما في دليل كافي)</div>
+<p><b>مهم:</b> SPSS بعطي <code>Sig. (2-tailed)</code> (اتجاهين). إذا H1 فيها <code>&lt;</code> أو <code>&gt;</code> (اتجاه واحد) ← <b>اقسم p على 2</b>، وتأكد إنّ إشارة t بتوافق الاتجاه (H1: أقل ← t سالبة، H1: أكبر ← t موجبة).</p>
+<p><b>α:</b> 5% ← 0.05 ، 1% ← 0.01 ، 10% ← 0.1 . وفترة الثقة = 1 − α (يعني α=0.01 ← 99%).</p>
+<p><small>أسماء المتغيرات بملف البيانات اللي عندي: Age, Gender, EntranceE, GPA, Tawjihi, College, MonthI (الدخل), Weight, WeightAD. بالامتحان ممكن تكون الأسماء مختلفة (مثلاً Income) — اختار بالـ Label.</small></p></div>
+</section>
+
+<section id="s1"><div class="card"><h2>CDF – نسبة الأقل من رقم</h2>
+<p>مثال: نسبة الموظفين دخلهم أقل من 1360: P(x &lt; 1360)</p>
+<h3>الخطوة 1: المتوسط والانحراف المعياري</h3>
+<div class="menu">Analyze → Descriptive Statistics → Frequencies…</div>
+<label class="step"><input type="checkbox"><span>انقل المتغير (Income) لصندوق Variable(s)</span></label>
+<label class="step"><input type="checkbox"><span>اضغط <code>Statistics…</code> ← علّم <b>Mean</b> و <b>Std. deviation</b> ← Continue ← OK</span></label>
+<label class="step"><input type="checkbox"><span>اكتب الرقمين من جدول Statistics (مثال الملف: Mean = 1421.0133 ، SD = 409.59046) <b>بكل الخانات العشرية</b></span></label>
+<h3>الخطوة 2: متغير جديد بالـ CDF</h3>
+<div class="menu">Transform → Compute Variable…</div>
+<label class="step"><input type="checkbox"><span>Target Variable: اكتب اسم مثل <code>CDF_Income</code></span></label>
+<label class="step"><input type="checkbox"><span>Function group: <b>CDF &amp; Noncentral CDF</b> ← دبل-كليك على <code>Cdf.Normal</code></span></label>
+<label class="step"><input type="checkbox"><span>بدّل الـ ؟ الثلاثة: <code>CDF.NORMAL(Income, 1421.0133, 409.59046)</code> (الفواصل ضرورية) ← OK</span></label>
+<h3>الخطوة 3: اقرأ الجواب</h3>
+<label class="step"><input type="checkbox"><span>Data View ← دوّر على الصف اللي فيه Income = 1360 ← اقرأ قيمة <code>CDF_Income</code> بنفس الصف</span></label>
+<div class="ans">الجواب: P(x &lt; 1360) = 0.44 ← يعني <b>44%</b> من الموظفين دخلهم أقل من 1360.<br>(القيمة بين 0 و 1؛ اضرب × 100 للنسبة)</div>
+<small>لو بدهم «أكبر من»: الجواب = 1 − CDF.</small></div></section>
+
+<section id="s2"><div class="card"><h2>One-Sample T – مقارنة بالمتوسط برقم ثابت</h2>
+<p>مثال: هل متوسط العمر يختلف عن 45 عند α=0.05؟</p>
+<div class="hl">H0: μ = 45 &nbsp; مقابل &nbsp; H1: μ ≠ 45 (أو &lt; أو &gt; حسب السؤال)</div>
+<div class="menu">Analyze → Compare Means → One-Sample T Test…</div>
+<label class="step"><input type="checkbox"><span>انقل <b>Age</b> لـ Test Variable(s)</span></label>
+<label class="step"><input type="checkbox"><span>في Test Value اكتب <code>45</code></span></label>
+<label class="step"><input type="checkbox"><span>(إذا α مش 0.05) Options ← غيّر Confidence Interval ل (1−α)×100</span></label>
+<label class="step"><input type="checkbox"><span>OK ← جدول <b>One-Sample Test</b> ← اقرأ <code>t</code> و <code>Sig. (2-tailed)</code></span></label>
+<div class="ans"><b>النتيجة بالملف:</b> n=200 ، x̄=37.93 ، s=7.433 ، t = −13.460 ، Sig = .000<br>
+.000 ≤ 0.05 ← <span class="rej">رفض H0</span> ← في دليل كافي إنّ متوسط العمر يختلف عن 45.<br>
+لو H1: μ &lt; 45 ← .000/2 = .000 ≤ 0.05 ← رفض H0 (t سالبة ✔).</div></div></section>
+
+<section id="s3"><div class="card"><h2>Independent Samples T – مجموعتين مستقلتين</h2>
+<p>مثال: هل في فرق بمتوسط Entrance Exam حسب الجنس عند α=0.01؟</p>
+<div class="hl">H0: μ1 = μ2 &nbsp; مقابل &nbsp; H1: μ1 ≠ μ2</div>
+<label class="step"><input type="checkbox"><span>Variable View: تأكد من الأكواد: <b>1 = Male ، 2 = Female</b></span></label>
+<div class="menu">Analyze → Compare Means → Independent-Samples T Test…</div>
+<label class="step"><input type="checkbox"><span><b>EntranceE</b> ← Test Variable(s) ، و <b>Gender</b> ← Grouping Variable</span></label>
+<label class="step"><input type="checkbox"><span><code>Define Groups…</code> ← Group 1 = <code>1</code> ، Group 2 = <code>2</code> ← Continue</span></label>
+<label class="step"><input type="checkbox"><span>Options ← Confidence = 99% (لأن α=0.01) ← Continue ← OK</span></label>
+<h3>قراءة النتيجة (بالترتيب!)</h3>
+<label class="step"><input type="checkbox"><span><b>أولاً Levene's Test:</b> H0: التباينين متساويين. Sig = 0.207 &gt; 0.01 ← ما نرفض ← <b>استخدم الصف الأول (Equal variances assumed)</b>. (لو Sig ≤ α ← استخدم الصف التاني)</span></label>
+<label class="step"><input type="checkbox"><span>من الصف المختار اقرأ: <code>t</code> ، <code>df</code> ، <code>Sig. (2-tailed)</code> ، Mean Difference ، CI</span></label>
+<div class="ans"><b>النتيجة:</b> ذكور n=83 x̄=79.087 ، إناث n=117 x̄=78.250 ، t=0.489 ، df=198 ، p=0.625<br>
+0.625 &gt; 0.01 ← <span class="fail">ما نرفض H0</span> ← ما في دليل كافي على فرق.<br>
+لو H1: μ1 &gt; μ2 ← p = 0.625/2 = 0.3125 &gt; 0.01 ← ما نرفض.<br>
+Mean Difference = 0.8372 ، فترة الثقة 99% للفرق: (−3.6132 , 5.2876) (بتحتوي الصفر ← نفس القرار)</div></div></section>
+
+<section id="s4"><div class="card"><h2>Paired T – قبل وبعد (نفس الأشخاص)</h2>
+<p>مثال: هل متوسط الوزن بعد الدايت أقل من قبل عند α=0.1؟</p>
+<div class="hl"><b>عرّف الفرق: D = After − Before</b><br>H0: μA = μB &nbsp; مقابل &nbsp; H1: μA &lt; μB<br>
+<small>(لو D = Before − After ← H1: μB &gt; μA)</small></div>
+<div class="menu">Analyze → Compare Means → Paired-Samples T Test…</div>
+<label class="step"><input type="checkbox"><span>انقل أول: <b>WeightAD</b> (بعد) ← ثم: <b>Weight</b> (قبل). <b>الترتيب مهم</b> (After − Before)</span></label>
+<label class="step"><input type="checkbox"><span>Options ← Confidence = 90% (α=0.1) ← Continue ← OK</span></label>
+<label class="step"><input type="checkbox"><span>اقرأ جدول <b>Paired Samples Test</b>: Mean, Std. Dev, t, Sig. (2-tailed)</span></label>
+<div class="ans"><b>النتيجة:</b> بعد: x̄=84.10 (s=10.467) ، قبل: x̄=88.63 (s=12.057)<br>
+Mean diff = −4.525 ، SD diff = 2.052 ، t = −31.19 ، CI 90%: (−4.765 , −4.285)<br>
+اتجاه واحد (يسار) ← .000/2 = .000 &lt; 0.1 ← <span class="rej">رفض H0</span> ← في دليل إنّ الوزن بعد الدايت أقل.</div></div></section>
+
+<section id="s5"><div class="card"><h2>Confidence Interval – فترة الثقة للمتوسط</h2>
+<p>مثال: فترة ثقة 98% لمتوسط GPA</p>
+<div class="menu">Analyze → Descriptive Statistics → Explore…</div>
+<label class="step"><input type="checkbox"><span>انقل <b>GPA</b> لـ Dependent List</span></label>
+<label class="step"><input type="checkbox"><span>اضغط <code>Statistics…</code> ← اكتب <code>98</code> في Confidence Interval for Mean ← Continue ← OK</span></label>
+<label class="step"><input type="checkbox"><span>جدول Descriptives ← خذ <b>Lower Bound</b> و <b>Upper Bound</b></span></label>
+<div class="ans">الجواب: 98% CI لمتوسط GPA: <b>2.8272 &lt; μ &lt; 2.9427</b> (المتوسط 2.885)</div>
+<small>الصيغة: x̄ ± t·s/√n. الفترة = 100 − α%؛ مثلاً 95% ← 0.05 ، 90% ← 0.1.</small></div></section>
+
+<section id="s6"><div class="card"><h2>One-Way ANOVA – 3 مجموعات أو أكثر</h2>
+<p>مثال: هل في فرق بمتوسط Tawjihi حسب الكلية (6 كليات) عند α=0.05؟</p>
+<div class="hl">Dependent = Tawjihi (رقمي) ، Factor = College (مجموعات)<br>
+H0: μ1=μ2=…=μ6 &nbsp; مقابل &nbsp; H1: على الأقل متوسطين مش متساويين</div>
+<div class="menu">Analyze → Compare Means → One-Way ANOVA…</div>
+<label class="step"><input type="checkbox"><span><b>Tawjihi</b> ← Dependent List</span></label>
+<label class="step"><input type="checkbox"><span><b>College</b> ← Factor ← OK</span></label>
+<label class="step"><input type="checkbox"><span>جدول ANOVA ← اقرأ <code>Sig.</code> (الصف Between Groups)</span></label>
+<div class="ans">F = 0.280 ، Sig = 0.923 &gt; 0.05 ← <span class="fail">ما نرفض H0</span> ← ما في دليل كافي على فرق بمتوسط التوجيهي حسب الكلية.</div></div></section>
+
+</main>
+<script>
+const names=["🧭 اختار الاختبار","CDF","1-Sample","Independent","Paired","CI","ANOVA"];
+const nav=document.getElementById('nav');
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById('s'+i).classList.add('on');nav.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');scrollTo(0,0)};if(!i)b.classList.add('on');nav.appendChild(b)});
+</script></body></html>
